@@ -1,0 +1,71 @@
+You are building the email gateway module for a rental application verification system. This module handles all email communication via Gmail SMTP with TLS encryption, sending welcome emails, document requests, approval/rejection notifications, and monitoring the inbox via IMAP for user replies and extracting attachments. It implements MIME multipart formatting for rich email content.
+
+Requirements
+1. Send emails using SMTP with TLS encryption to Gmail servers
+2. Implement send_email(to_address, subject, body) returning success status
+3. Implement send_welcome_email(to_address, name) with personalized welcome message
+4. Implement send_approval_email(to_address, name) notifying successful verification
+5. Implement send_rejection_email(to_address, name, reason) with rejection details
+6. Implement check_inbox() to retrieve unread emails with attachments via IMAP
+7. Use MIME multipart formatting for HTML email support
+8. Extract and save email attachments to local filesystem
+9. Mark processed emails as read to avoid reprocessing
+10. Handle SMTP/IMAP authentication errors gracefully
+11. Implement retry logic for transient failures
+12. Use configuration from config module for credentials
+
+Dependencies
+<config>
+  <include>src/config.py</include>
+</config>
+
+<python_smtplib>
+  <web>https://docs.python.org/3/library/smtplib.html</web>
+</python_smtplib>
+
+<mime_multipart_formatting>
+  <web>https://docs.python.org/3/library/email.mime.html</web>
+</mime_multipart_formatting>
+
+<python_imaplib>
+  <web>https://docs.python.org/3/library/imaplib.html</web>
+</python_imaplib>
+
+<sending_email_tutorial>
+  <web>https://realpython.com/python-send-email/</web>
+</sending_email_tutorial>
+
+Instructions
+- Import smtplib, imaplib, email.mime modules, and config module
+- Use config.get_config() to retrieve SMTP credentials and settings
+- For send_email: create MIMEMultipart message, set From/To/Subject headers, attach body as MIMEText
+- Connect to SMTP server using smtplib.SMTP_SSL or SMTP with starttls()
+- Gmail SMTP server: smtp.gmail.com, port 587 (TLS) or 465 (SSL)
+- For send_welcome_email: craft friendly message requesting ID document upload, explain process
+- For send_approval_email: congratulate applicant, provide next steps
+- For send_rejection_email: be professional, include specific reason for rejection
+- For check_inbox: connect via IMAP to Gmail, search for UNSEEN messages
+- Parse email messages using email module, extract attachments with proper MIME handling
+- Save attachments to data/attachments/{email_address}_{timestamp}_{filename}
+- Return list of dicts with keys: from_address, subject, body, attachment_path
+- Mark emails as SEEN after processing
+- Implement connection context managers for proper resource cleanup
+- Handle exceptions: SMTPAuthenticationError, socket errors, IMAP errors
+- Log all email operations for debugging and audit trail
+
+Deliverable
+- A Python module at src/tools/email_gateway.py
+- Exports send_email(to_address: str, subject: str, body: str) -> bool
+- Exports send_welcome_email(to_address: str, name: str) -> bool
+- Exports send_approval_email(to_address: str, name: str) -> bool
+- Exports send_rejection_email(to_address: str, name: str, reason: str) -> bool
+- Exports check_inbox() -> list[dict]
+- Creates data/attachments directory if needed
+- Proper error handling and logging
+
+Implementation assumptions
+- Using Gmail SMTP and IMAP servers
+- App-specific password or OAuth2 for Gmail authentication
+- HTML email support for rich formatting
+- Attachments are image files (JPEG, PNG, PDF) for ID documents
+- Email addresses are already validated before calling these functions

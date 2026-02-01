@@ -1,0 +1,61 @@
+You are building the database module for a rental application verification system. This module handles SQLite database initialization, connection management, and provides high-level functions for managing applicants and logs. It creates the database schema with applicants and logs tables, provides context manager for database connections, parameterized query execution, transaction handling, and implements connection pooling pattern for concurrent access.
+
+Requirements
+1. Initialize SQLite database with applicants and logs tables using init_db() function
+2. Applicants table: id (PRIMARY KEY), full_name, email (UNIQUE), unit_number, status, created_at, updated_at
+3. Logs table: id (PRIMARY KEY), email, action, metadata (JSON), timestamp
+4. Provide get_connection() function returning sqlite3.Connection with Row factory for dict-like access
+5. Implement execute_query(query: str, params: tuple) for parameterized queries
+6. Implement insert_applicant(full_name, email, unit_number) returning applicant_id
+7. Implement update_status(email, status) to update applicant status
+8. Implement log_action(email, action, metadata) to record workflow events
+9. Use connection pooling or connection reuse pattern for concurrent access
+10. Handle database errors gracefully with appropriate exceptions
+11. Support transaction handling with commit/rollback
+12. Use CREATE TABLE IF NOT EXISTS for idempotent initialization
+
+Dependencies
+<python_sqlite3_module>
+  <web>https://docs.python.org/3/library/sqlite3.html</web>
+</python_sqlite3_module>
+
+<sqlite3_row_factory>
+  <web>https://docs.python.org/3/library/sqlite3.html#sqlite3-howto-row-factory</web>
+</sqlite3_row_factory>
+
+<sqlite_create_table_syntax>
+  <web>https://www.sqlite.org/lang_createtable.html</web>
+</sqlite_create_table_syntax>
+
+Instructions
+- Use sqlite3 module from Python standard library
+- Database file should be located at data/applications.db
+- Set row_factory to sqlite3.Row for dict-like row access
+- Implement init_db() to create tables with proper constraints and indexes
+- Applicant status should default to 'PENDING', valid values: PENDING, SOLICITED, DOCUMENT_RECEIVED, APPROVED, REJECTED
+- Add index on applicants.email for faster lookups
+- Add index on logs.email and logs.timestamp for query performance
+- Store metadata as JSON string in logs table (use json.dumps/loads)
+- Implement proper error handling for constraint violations (duplicate email, etc.)
+- Use context managers (with statement) for connection handling where appropriate
+- Execute_query should return list of Row objects for SELECT queries
+- Insert_applicant should return the auto-generated applicant_id
+- Update_status should also update the updated_at timestamp
+- Log_action should automatically set timestamp to current time
+
+Deliverable
+- A Python module at src/database.py
+- Exports init_db() -> None
+- Exports get_connection() -> sqlite3.Connection
+- Exports execute_query(query: str, params: tuple) -> list
+- Exports insert_applicant(full_name: str, email: str, unit_number: str) -> int
+- Exports update_status(email: str, status: str) -> None
+- Exports log_action(email: str, action: str, metadata: dict) -> None
+- Creates data directory if it doesn't exist
+- Idempotent table creation
+
+Implementation assumptions
+- SQLite database file stored in data/applications.db
+- Single-threaded application or proper locking for concurrent access
+- Timestamps stored as ISO 8601 strings or Unix timestamps
+- Metadata dictionary serialized as JSON for storage

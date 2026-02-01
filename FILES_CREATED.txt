@@ -1,0 +1,14 @@
+FILES_CREATED:
+prompts/config_Python.prompt
+prompts/database_Python.prompt
+prompts/email_gateway_Python.prompt
+prompts/document_scanner_Python.prompt
+prompts/policy_validator_Python.prompt
+prompts/identity_verifier_Python.prompt
+prompts/solicitation_agent_Python.prompt
+prompts/feedback_agent_Python.prompt
+prompts/decision_engine_Python.prompt
+prompts/orchestrator_Python.prompt
+prompts/intake_ui_Python.prompt
+prompts/schema_SQL.prompt
+prompts/seed_data_Python.prompt

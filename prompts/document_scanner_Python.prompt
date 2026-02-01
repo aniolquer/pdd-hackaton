@@ -1,0 +1,64 @@
+You are building the document scanner module for a rental application verification system. This module integrates with Toolhouse.ai vision API to perform OCR on uploaded ID documents, extracting structured data including name, date of birth, expiration date, and document type. It handles image preprocessing, quality validation, and error recovery for unreadable documents.
+
+Requirements
+1. Integrate with Toolhouse.ai vision API for OCR processing
+2. Implement scan_document(image_path) returning dict with extracted fields: name, dob, expiration, doc_type
+3. Implement validate_image_quality(image_path) to check if image is clear enough for OCR
+4. Implement extract_text(image_path) to get raw OCR text from document
+5. Parse OCR text to extract structured fields (name, date of birth, expiration date, document type)
+6. Handle various ID document formats (driver's license, passport, state ID)
+7. Validate extracted dates are in proper format
+8. Return structured data with consistent field names
+9. Handle API errors gracefully (rate limits, timeouts, invalid images)
+10. Implement retry logic for transient API failures
+11. Use Toolhouse API key from config module
+
+Dependencies
+<config>
+  <include>src/config.py</include>
+</config>
+
+<toolhouse_api_docs>
+  <web>https://docs.toolhouse.ai/</web>
+</toolhouse_api_docs>
+
+<json_parsing>
+  <web>https://docs.python.org/3/library/json.html</web>
+</json_parsing>
+
+<requests_library>
+  <web>https://requests.readthedocs.io/</web>
+</requests_library>
+
+Instructions
+- Import requests, json, config modules, and PIL/Pillow for image handling
+- Use config.get_config() to retrieve Toolhouse API key
+- For validate_image_quality: check image resolution, format, file size, brightness/contrast
+- Minimum acceptable resolution: 800x600 pixels
+- For extract_text: send image to Toolhouse vision API, retrieve raw OCR text
+- Use Toolhouse API endpoint for vision/OCR (refer to API docs for exact endpoint)
+- Include API key in request headers: Authorization: Bearer {api_key}
+- For scan_document: call extract_text, then parse result using regex or NLP to find fields
+- Look for patterns: "Name:", "DOB:", "Expires:", "Date of Birth:", etc.
+- Parse dates into ISO format (YYYY-MM-DD) for consistency
+- Detect document type from text (look for "Driver License", "Passport", "State ID")
+- Return dict with keys: name, date_of_birth, expiration_date, document_type, confidence_score
+- Handle cases where some fields cannot be extracted (return None for missing fields)
+- Implement retry with exponential backoff for API rate limits
+- Log all API calls and results for debugging
+- Raise descriptive exceptions for invalid images or API errors
+
+Deliverable
+- A Python module at src/tools/document_scanner.py
+- Exports scan_document(image_path: str) -> dict
+- Exports validate_image_quality(image_path: str) -> bool
+- Exports extract_text(image_path: str) -> str
+- Robust error handling for API failures
+- Structured data extraction from OCR text
+
+Implementation assumptions
+- Toolhouse.ai API accepts image files or base64-encoded images
+- Images are standard formats: JPEG, PNG, PDF
+- OCR accuracy may vary; handle missing or unclear fields gracefully
+- Rate limiting: implement exponential backoff for 429 responses
+- Document layouts vary; use flexible parsing logic

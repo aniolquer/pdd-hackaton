@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Node Living Onboarding Agent</title>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:'default'});
+window.addEventListener('load', () => {
+    const moduleData = {"config_Python": {"filename": "config_Python.prompt", "priority": 1, "description": "Loads and validates environment variables from .env file using python-dotenv. Provides typed access to SMTP credentials, email addresses, Toolhouse API key, and Rtrvr API key. Validates all required variables are present on startup.", "dependencies": [], "tags": ["config", "foundation"], "filepath": "src/config.py"}, "database_Python": {"filename": "database_Python.prompt", "priority": 2, "description": "Creates SQLite database schema with applicants and logs tables. Provides context manager for database connections, parameterized query execution, and transaction handling. Implements connection pooling pattern for concurrent access.", "dependencies": [], "tags": ["database", "foundation"], "filepath": "src/database.py"}, "email_gateway_Python": {"filename": "email_gateway_Python.prompt", "priority": 3, "description": "Handles email communication via Gmail SMTP with TLS encryption. Sends welcome emails, document requests, approval/rejection notifications. Monitors inbox via IMAP for user replies and extracts attachments. Implements MIME multipart formatting for rich email content.", "dependencies": ["config_Python.prompt"], "tags": ["tools", "email", "communication"], "filepath": "src/tools/email_gateway.py"}, "document_scanner_Python": {"filename": "document_scanner_Python.prompt", "priority": 4, "description": "Integrates with Toolhouse.ai vision API to perform OCR on uploaded ID documents. Extracts structured data including name, date of birth, expiration date, and document type. Handles image preprocessing, quality validation, and error recovery for unreadable documents.", "dependencies": ["config_Python.prompt"], "tags": ["tools", "ocr", "vision"], "filepath": "src/tools/document_scanner.py"}, "policy_validator_Python": {"filename": "policy_validator_Python.prompt", "priority": 5, "description": "Queries Rtrvr.ai index of the rental policy PDF to validate compliance rules. Checks ID expiration, age requirements, and document type acceptability. Uses semantic search to match extracted data against policy requirements.", "dependencies": ["config_Python.prompt"], "tags": ["tools", "validation", "compliance"], "filepath": "src/tools/policy_validator.py"}, "identity_verifier_Python": {"filename": "identity_verifier_Python.prompt", "priority": 6, "description": "Orchestrates document scanning and fuzzy name matching to verify applicant identity. Uses TheFuzz library for fuzzy string matching between application name and ID name. Handles variations in name formatting and middle names.", "dependencies": ["document_scanner_Python.prompt", "policy_validator_Python.prompt", "database_Python.prompt"], "tags": ["agents", "verification", "business-logic"], "filepath": "src/agents/identity_verifier.py"}, "solicitation_agent_Python": {"filename": "solicitation_agent_Python.prompt", "priority": 7, "description": "Detects new applicants in PENDING status and sends personalized welcome emails requesting ID documents. Implements retry logic for failed email sends and logs all communication attempts.", "dependencies": ["email_gateway_Python.prompt", "database_Python.prompt"], "tags": ["agents", "email", "workflow"], "filepath": "src/agents/solicitation_agent.py"}, "feedback_agent_Python": {"filename": "feedback_agent_Python.prompt", "priority": 8, "description": "Polls email inbox for replies, distinguishes between text-only and image attachments. Sends reminder emails if no attachment is provided. Triggers identity verification when valid image is received.", "dependencies": ["email_gateway_Python.prompt", "identity_verifier_Python.prompt", "database_Python.prompt"], "tags": ["agents", "email", "workflow"], "filepath": "src/agents/feedback_agent.py"}, "decision_engine_Python": {"filename": "decision_engine_Python.prompt", "priority": 9, "description": "Makes approval/rejection decisions based on identity verification results. Sends appropriate notification emails with detailed feedback. Updates applicant status in database and logs the decision with reasoning.", "dependencies": ["email_gateway_Python.prompt", "database_Python.prompt"], "tags": ["agents", "business-logic", "workflow"], "filepath": "src/agents/decision_engine.py"}, "orchestrator_Python": {"filename": "orchestrator_Python.prompt", "priority": 10, "description": "Asyncio-based event loop that coordinates solicitation, feedback, and decision agents. Implements polling intervals, error recovery, and graceful shutdown. Ensures agents run in correct sequence with proper state transitions.", "dependencies": ["solicitation_agent_Python.prompt", "feedback_agent_Python.prompt", "decision_engine_Python.prompt", "database_Python.prompt"], "tags": ["orchestration", "async", "workflow"], "filepath": "src/orchestrator.py"}, "intake_ui_Python": {"filename": "intake_ui_Python.prompt", "priority": 11, "description": "Simple web form with fields for name, email, and unit number. Displays applicant dashboard with status tracking. Provides admin view of all applications and logs. Includes manual trigger for inbox polling during testing.", "dependencies": ["database_Python.prompt", "orchestrator_Python.prompt"], "tags": ["frontend", "streamlit", "ui"], "filepath": "src/app.py"}, "schema_SQL": {"filename": "schema_SQL.prompt", "priority": 12, "description": "SQL script defining applicants and logs tables with proper constraints, indexes, and default values. Includes CREATE TABLE IF NOT EXISTS statements for idempotent initialization.", "dependencies": [], "tags": ["database", "schema", "sql"], "filepath": "data/schema.sql"}, "seed_data_Python": {"filename": "seed_data_Python.prompt", "priority": 13, "description": "Python script using ReportLab to generate a simple PDF with the 3 compliance rules (ID not expired, 18+ age requirement, accepted document types). Outputs to src/mock_data/policy.pdf for Rtrvr indexing.", "dependencies": [], "tags": ["setup", "data", "pdf"], "filepath": "scripts/seed_data.py"}};
+    
+    // Add hover listeners to all nodes
+    setTimeout(() => {
+        const nodes = document.querySelectorAll('.node');
+        nodes.forEach(node => {
+            const text = node.querySelector('.nodeLabel');
+            if (!text) return;
+            
+            const nodeText = text.textContent.trim();
+            const moduleId = nodeText.split(' ')[0];
+            const data = moduleData[moduleId];
+            
+            if (data) {
+                node.style.cursor = 'pointer';
+                
+                node.addEventListener('mouseenter', (e) => {
+                    showTooltip(e, data);
+                });
+                
+                node.addEventListener('mouseleave', () => {
+                    hideTooltip();
+                });
+            }
+        });
+    }, 500);
+});
+function showTooltip(e, data) {
+    hideTooltip();
+    
+    const tooltip = document.createElement('div');
+    tooltip.id = 'module-tooltip';
+    tooltip.innerHTML = `
+        <div style="font-weight:600;margin-bottom:8px;font-size:1.1em;">${data.filename}</div>
+        <div style="margin-bottom:6px;"><strong>Priority:</strong> ${data.priority}</div>
+        <div style="margin-bottom:6px;"><strong>Path:</strong> ${data.filepath}</div>
+        <div style="margin-bottom:6px;"><strong>Tags:</strong> ${data.tags.join(', ')}</div>
+        <div style="margin-bottom:6px;"><strong>Dependencies:</strong> ${data.dependencies.length > 0 ? data.dependencies.join(', ') : 'None'}</div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid #ddd;font-size:0.9em;color:#444;">${data.description}</div>
+    `;
+    
+    document.body.appendChild(tooltip);
+    
+    const rect = e.target.closest('.node').getBoundingClientRect();
+    tooltip.style.left = rect.right + 10 + 'px';
+    tooltip.style.top = rect.top + window.scrollY + 'px';
+}
+function hideTooltip() {
+    const existing = document.getElementById('module-tooltip');
+    if (existing) existing.remove();
+}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#fff;color:#000;padding:2rem;max-width:1400px;margin:0 auto}
+h1{font-size:2rem;font-weight:600;margin-bottom:2rem;padding-bottom:1rem;border-bottom:2px solid #000}
+.diagram{border:1px solid #000;padding:2rem;margin:2rem 0;overflow-x:auto;position:relative}
+.mermaid{display:flex;justify-content:center}
+#module-tooltip{
+    position:absolute;
+    background:#fff;
+    border:2px solid #000;
+    padding:1rem;
+    max-width:400px;
+    z-index:1000;
+    box-shadow:4px 4px 0 rgba(0,0,0,0.1);
+    font-size:0.9rem;
+    line-height:1.5;
+}
+.node{transition:opacity 0.2s}
+.node:hover{opacity:0.8}
+</style></head><body>
+<h1>Node Living Onboarding Agent</h1>
+<div class="diagram"><pre class="mermaid">flowchart TB
+        PRD["Node Living Onboarding Agent"]
+    
+    subgraph Frontend
+        intake_ui_Python["intake_ui_Python (11)"]
+    end
+    
+    subgraph Backend
+        database_Python["database_Python (2)"]
+        schema_SQL["schema_SQL (12)"]
+    end
+    
+    subgraph Shared
+        config_Python["config_Python (1)"]
+        email_gateway_Python["email_gateway_Python (3)"]
+        document_scanner_Python["document_scanner_Python (4)"]
+        policy_validator_Python["policy_validator_Python (5)"]
+        identity_verifier_Python["identity_verifier_Python (6)"]
+        solicitation_agent_Python["solicitation_agent_Python (7)"]
+        feedback_agent_Python["feedback_agent_Python (8)"]
+        decision_engine_Python["decision_engine_Python (9)"]
+        orchestrator_Python["orchestrator_Python (10)"]
+        seed_data_Python["seed_data_Python (13)"]
+    end
+    
+    PRD --> Frontend
+    PRD --> Backend
+
+    email_gateway_Python -->|uses| config_Python
+    document_scanner_Python -->|uses| config_Python
+    policy_validator_Python -->|uses| config_Python
+    identity_verifier_Python -->|uses| document_scanner_Python
+    identity_verifier_Python -->|uses| policy_validator_Python
+    identity_verifier_Python -->|uses| database_Python
+    solicitation_agent_Python -->|uses| email_gateway_Python
+    solicitation_agent_Python -->|uses| database_Python
+    feedback_agent_Python -->|uses| email_gateway_Python
+    feedback_agent_Python -->|uses| identity_verifier_Python
+    feedback_agent_Python -->|uses| database_Python
+    decision_engine_Python -->|uses| email_gateway_Python
+    decision_engine_Python -->|uses| database_Python
+    orchestrator_Python -->|uses| solicitation_agent_Python
+    orchestrator_Python -->|uses| feedback_agent_Python
+    orchestrator_Python -->|uses| decision_engine_Python
+    orchestrator_Python -->|uses| database_Python
+    intake_ui_Python -->|uses| database_Python
+    intake_ui_Python -->|uses| orchestrator_Python
+    
+    classDef frontend fill:#FFF3E0,stroke:#F57C00,stroke-width:2px
+    classDef backend fill:#E3F2FD,stroke:#1976D2,stroke-width:2px
+    classDef shared fill:#E8F5E9,stroke:#388E3C,stroke-width:2px
+    classDef system fill:#E0E0E0,stroke:#616161,stroke-width:3px
+    
+    class intake_ui_Python frontend
+    class database_Python,schema_SQL backend
+    class config_Python,email_gateway_Python,document_scanner_Python,policy_validator_Python,identity_verifier_Python,solicitation_agent_Python,feedback_agent_Python,decision_engine_Python,orchestrator_Python,seed_data_Python shared
+    class PRD system</pre></div>
+</body></html>

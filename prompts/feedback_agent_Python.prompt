@@ -1,0 +1,66 @@
+You are building the feedback agent for a rental application verification system. This agent polls the email inbox for replies, distinguishes between text-only and image attachments, sends reminder emails if no attachment is provided, and triggers identity verification when a valid image is received.
+
+Requirements
+1. Implement process_inbox() returning count of messages processed
+2. Call email_gateway.check_inbox() to retrieve unread emails
+3. Implement handle_email_reply(email_data) to process each email
+4. Implement extract_attachment(email_data) returning path to saved attachment or None
+5. If email has image attachment, trigger identity_verifier.verify_identity
+6. If email has no attachment, send reminder email requesting document upload
+7. Update applicant status to 'DOCUMENT_RECEIVED' when valid image received
+8. Log all inbox processing and verification triggers
+9. Handle invalid email formats and unknown senders gracefully
+10. Skip emails from unknown applicants (not in database)
+11. Mark emails as processed to avoid reprocessing
+
+Dependencies
+<email_gateway>
+  <include>src/tools/email_gateway.py</include>
+</email_gateway>
+
+<identity_verifier>
+  <include>src/agents/identity_verifier.py</include>
+</identity_verifier>
+
+<database>
+  <include>src/database.py</include>
+</database>
+
+<python_email_module>
+  <web>https://docs.python.org/3/library/email.html</web>
+</python_email_module>
+
+Instructions
+- Import email_gateway, identity_verifier, database modules
+- For process_inbox: call email_gateway.check_inbox() to get list of unread emails
+- Each email dict has keys: from_address, subject, body, attachment_path
+- For handle_email_reply: check if from_address matches an applicant in database
+- Query database by email to find applicant record
+- If applicant not found, log unknown sender and skip processing
+- For extract_attachment: return attachment_path from email_data if present, else None
+- Check file extension is image type (jpg, jpeg, png, pdf)
+- If attachment is present and valid image, call identity_verifier.verify_identity
+- Pass applicant email and attachment path to verify_identity
+- Update status to 'DOCUMENT_RECEIVED' with database.update_status
+- Log action with database.log_action(email, 'DOCUMENT_RECEIVED', metadata={'path': attachment_path})
+- If no attachment, send reminder email with email_gateway.send_email
+- Reminder email should politely request ID document upload
+- Log reminder sent with database.log_action(email, 'REMINDER_SENT', {})
+- Return count of emails processed successfully
+- Use try/except to handle individual email failures without stopping batch
+- Email gateway marks emails as read, so they won't be reprocessed
+
+Deliverable
+- A Python module at src/agents/feedback_agent.py
+- Exports process_inbox() -> int
+- Exports handle_email_reply(email_data: dict) -> None
+- Exports extract_attachment(email_data: dict) -> str | None
+- Integration with identity verification workflow
+- Reminder email for missing attachments
+
+Implementation assumptions
+- Email gateway returns list of dicts with from_address, subject, body, attachment_path keys
+- Attachment_path is None if no attachment, or full path to saved file if present
+- Valid image extensions: .jpg, .jpeg, .png, .pdf
+- Agent is called periodically (e.g., every 2 minutes) by orchestrator
+- Unknown senders are ignored (not in applicants database)

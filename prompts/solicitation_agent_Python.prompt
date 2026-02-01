@@ -1,0 +1,57 @@
+You are building the solicitation agent for a rental application verification system. This agent detects new applicants in PENDING status and sends personalized welcome emails requesting ID documents, implementing retry logic for failed email sends and logging all communication attempts.
+
+Requirements
+1. Implement process_pending_applicants() returning count of emails sent
+2. Query database for applicants with status='PENDING'
+3. Send welcome/document request email to each pending applicant
+4. Implement send_document_request(applicant_id, email, name) returning success status
+5. Update applicant status to 'SOLICITED' after successful email send
+6. Implement mark_solicited(email) to update status in database
+7. Log all email attempts (success and failure) to database
+8. Implement retry logic for failed email sends (max 3 attempts)
+9. Skip applicants already solicited to avoid duplicate emails
+10. Handle email send failures gracefully without stopping the batch
+11. Return summary of emails sent vs failed
+
+Dependencies
+<email_gateway>
+  <include>src/tools/email_gateway.py</include>
+</email_gateway>
+
+<database>
+  <include>src/database.py</include>
+</database>
+
+<python_time_module>
+  <web>https://docs.python.org/3/library/time.html</web>
+</python_time_module>
+
+Instructions
+- Import email_gateway, database, time modules
+- For process_pending_applicants: query database for applicants where status='PENDING'
+- Iterate through pending applicants, call send_document_request for each
+- For send_document_request: call email_gateway.send_welcome_email with personalized message
+- Email should include: applicant name, instructions to reply with ID photo, expected timeline
+- If email send succeeds, call mark_solicited to update status to 'SOLICITED'
+- Log success with database.log_action(email, 'EMAIL_SENT', metadata={'type': 'welcome'})
+- If email send fails, retry up to 3 times with exponential backoff (1s, 2s, 4s)
+- After max retries, log failure with database.log_action(email, 'EMAIL_FAILED', metadata)
+- For mark_solicited: call database.update_status(email, 'SOLICITED')
+- Return count of successfully sent emails
+- Use try/except to handle individual failures without stopping batch processing
+- Consider rate limiting to avoid overwhelming SMTP server (e.g., 1 email per second)
+
+Deliverable
+- A Python module at src/agents/solicitation_agent.py
+- Exports process_pending_applicants() -> int
+- Exports send_document_request(applicant_id: int, email: str, name: str) -> bool
+- Exports mark_solicited(email: str) -> None
+- Retry logic with exponential backoff
+- Comprehensive logging of all attempts
+
+Implementation assumptions
+- Database query returns list of dicts with id, email, full_name keys
+- Email gateway handles SMTP connection and authentication
+- SOLICITED status prevents duplicate emails on subsequent runs
+- Agent is called periodically (e.g., every 5 minutes) by orchestrator
+- Retry delays: 1 second, 2 seconds, 4 seconds (exponential backoff)

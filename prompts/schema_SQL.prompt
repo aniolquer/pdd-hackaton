@@ -1,0 +1,62 @@
+You are building the database schema SQL script for a rental application verification system. This SQL script defines the applicants and logs tables with proper constraints, indexes, and default values, using CREATE TABLE IF NOT EXISTS statements for idempotent initialization.
+
+Requirements
+1. Create applicants table with columns: id, full_name, email, unit_number, status, created_at, updated_at
+2. Create logs table with columns: id, email, action, metadata, timestamp
+3. Use CREATE TABLE IF NOT EXISTS for idempotent execution
+4. Set id as INTEGER PRIMARY KEY AUTOINCREMENT for both tables
+5. Set email as UNIQUE in applicants table
+6. Set status with DEFAULT 'PENDING' in applicants table
+7. Set created_at and updated_at with DEFAULT CURRENT_TIMESTAMP
+8. Store metadata as TEXT (JSON string) in logs table
+9. Create index on applicants.email for faster lookups
+10. Create index on logs.email and logs.timestamp for query performance
+11. Use proper SQLite data types: INTEGER, TEXT, REAL
+12. Add CHECK constraint for valid status values
+
+Dependencies
+<sqlite_create_table>
+  <web>https://www.sqlite.org/lang_createtable.html</web>
+</sqlite_create_table>
+
+<sqlite_create_index>
+  <web>https://www.sqlite.org/lang_createindex.html</web>
+</sqlite_create_index>
+
+Instructions
+- Use CREATE TABLE IF NOT EXISTS for both applicants and logs tables
+- Applicants table structure:
+  - id INTEGER PRIMARY KEY AUTOINCREMENT
+  - full_name TEXT NOT NULL
+  - email TEXT NOT NULL UNIQUE
+  - unit_number TEXT NOT NULL
+  - status TEXT DEFAULT 'PENDING' CHECK(status IN ('PENDING', 'SOLICITED', 'DOCUMENT_RECEIVED', 'APPROVED', 'REJECTED'))
+  - created_at TEXT DEFAULT CURRENT_TIMESTAMP
+  - updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+- Logs table structure:
+  - id INTEGER PRIMARY KEY AUTOINCREMENT
+  - email TEXT NOT NULL
+  - action TEXT NOT NULL
+  - metadata TEXT
+  - timestamp TEXT DEFAULT CURRENT_TIMESTAMP
+- Create index: CREATE INDEX IF NOT EXISTS idx_applicants_email ON applicants(email)
+- Create index: CREATE INDEX IF NOT EXISTS idx_logs_email ON logs(email)
+- Create index: CREATE INDEX IF NOT EXISTS idx_logs_timestamp ON logs(timestamp)
+- Use TEXT type for timestamps (SQLite stores as ISO 8601 strings)
+- Use TEXT type for metadata (will store JSON as string)
+- Add comments explaining each table and column purpose
+- Ensure script is idempotent (can be run multiple times safely)
+
+Deliverable
+- A SQL script file at data/schema.sql
+- CREATE TABLE statements for applicants and logs
+- CREATE INDEX statements for performance
+- Proper constraints and defaults
+- Idempotent execution with IF NOT EXISTS
+
+Implementation assumptions
+- SQLite database engine
+- Timestamps stored as ISO 8601 text format
+- Metadata stored as JSON text (parsed in Python)
+- Status values are constrained to valid workflow states
+- Script executed by database.init_db() function in Python

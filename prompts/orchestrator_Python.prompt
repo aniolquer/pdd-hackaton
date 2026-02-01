@@ -1,0 +1,78 @@
+You are building the orchestrator module for a rental application verification system. This asyncio-based event loop coordinates solicitation, feedback, and decision agents, implementing polling intervals, error recovery, and graceful shutdown. It ensures agents run in correct sequence with proper state transitions.
+
+Requirements
+1. Implement run_event_loop() as async coroutine for main event loop
+2. Implement poll_agents() as async coroutine to execute agent tasks
+3. Implement start_orchestrator() as synchronous entry point
+4. Coordinate three agents: solicitation_agent, feedback_agent, decision_engine
+5. Run solicitation_agent every 5 minutes to process pending applicants
+6. Run feedback_agent every 2 minutes to check inbox
+7. Process verification results with decision_engine as they arrive
+8. Implement graceful shutdown on SIGINT/SIGTERM
+9. Use asyncio.sleep for polling intervals
+10. Handle agent exceptions without stopping the event loop
+11. Log orchestrator lifecycle events (start, stop, agent runs, errors)
+
+Dependencies
+<solicitation_agent>
+  <include>src/agents/solicitation_agent.py</include>
+</solicitation_agent>
+
+<feedback_agent>
+  <include>src/agents/feedback_agent.py</include>
+</feedback_agent>
+
+<decision_engine>
+  <include>src/agents/decision_engine.py</include>
+</decision_engine>
+
+<database>
+  <include>src/database.py</include>
+</database>
+
+<python_asyncio>
+  <web>https://docs.python.org/3/library/asyncio.html</web>
+</python_asyncio>
+
+<asyncio_tasks>
+  <web>https://docs.python.org/3/library/asyncio-task.html</web>
+</asyncio_tasks>
+
+<asyncio_tutorial>
+  <web>https://realpython.com/async-io-python/</web>
+</asyncio_tutorial>
+
+Instructions
+- Import asyncio, signal, solicitation_agent, feedback_agent, decision_engine, database modules
+- For start_orchestrator: call database.init_db() to ensure database exists
+- Create asyncio event loop and run run_event_loop()
+- For run_event_loop: set up signal handlers for graceful shutdown
+- Use asyncio.gather to run multiple polling tasks concurrently
+- Create task for solicitation polling: while True, call solicitation_agent.process_pending_applicants(), sleep 300s
+- Create task for feedback polling: while True, call feedback_agent.process_inbox(), sleep 120s
+- Wrap agent calls in try/except to catch and log exceptions
+- On exception, log error and continue (don't crash the orchestrator)
+- For poll_agents: this is called by background tasks, executes agent and logs result
+- Implement shutdown flag (asyncio.Event) to gracefully stop polling loops
+- On SIGINT/SIGTERM, set shutdown flag and cancel all tasks
+- Log orchestrator start: "Orchestrator started, polling intervals: solicitation=5m, feedback=2m"
+- Log each agent execution: "Running solicitation_agent...", "Processed {count} applicants"
+- Log shutdown: "Orchestrator shutting down gracefully..."
+- Use asyncio.create_task for concurrent polling tasks
+- Consider using asyncio.run() as entry point in start_orchestrator
+
+Deliverable
+- A Python module at src/orchestrator.py
+- Exports run_event_loop() -> None (async)
+- Exports poll_agents() -> None (async)
+- Exports start_orchestrator() -> None (sync entry point)
+- Concurrent agent polling with error recovery
+- Graceful shutdown handling
+
+Implementation assumptions
+- Agents are synchronous functions, wrap in asyncio.to_thread if needed
+- Polling intervals: solicitation=300s (5min), feedback=120s (2min)
+- Signal handlers for SIGINT (Ctrl+C) and SIGTERM (kill command)
+- Database initialized before event loop starts
+- Orchestrator runs indefinitely until interrupted
+- Agent exceptions are logged but don't crash the orchestrator

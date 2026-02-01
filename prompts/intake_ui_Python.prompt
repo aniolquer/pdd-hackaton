@@ -1,0 +1,75 @@
+You are building the intake UI for a rental application verification system using Streamlit. This module provides a simple web form with fields for name, email, and unit number, displays an applicant dashboard with status tracking, provides admin view of all applications and logs, and includes a manual trigger for inbox polling during testing.
+
+Requirements
+1. Create Streamlit web app with two pages: Applicant Form and Admin Dashboard
+2. Applicant Form page: input fields for full_name, email, unit_number, submit button
+3. Validate email format before submission
+4. Insert new applicant into database with status='PENDING' on form submit
+5. Display success message after submission
+6. Admin Dashboard page: display all applicants in sortable table
+7. Show applicant columns: id, full_name, email, unit_number, status, created_at
+8. Display recent logs in separate table showing email, action, timestamp
+9. Add manual "Check Inbox Now" button to trigger feedback_agent.process_inbox()
+10. Add manual "Send Solicitations" button to trigger solicitation_agent.process_pending_applicants()
+11. Use Streamlit session state for managing UI state
+12. Auto-refresh dashboard every 30 seconds
+
+Dependencies
+<database>
+  <include>src/database.py</include>
+</database>
+
+<orchestrator>
+  <include>src/orchestrator.py</include>
+</orchestrator>
+
+<streamlit_docs>
+  <web>https://docs.streamlit.io/</web>
+</streamlit_docs>
+
+<streamlit_widgets>
+  <web>https://docs.streamlit.io/library/api-reference/widgets</web>
+</streamlit_widgets>
+
+<streamlit_session_state>
+  <web>https://docs.streamlit.io/library/api-reference/session-state</web>
+</streamlit_session_state>
+
+<streamlit_dataframe>
+  <web>https://docs.streamlit.io/library/api-reference/data/st.dataframe</web>
+</streamlit_dataframe>
+
+Instructions
+- Import streamlit as st, database module, feedback_agent, solicitation_agent
+- Use st.set_page_config(page_title="Rental Application System", layout="wide")
+- Create sidebar with st.sidebar.radio for page navigation: "Submit Application", "Admin Dashboard"
+- For Submit Application page: st.title, st.text_input for name, email, unit_number
+- Use st.form to group inputs with submit button
+- Validate email with regex or email-validator library
+- On submit: call database.insert_applicant, display st.success message
+- Handle duplicate email constraint with st.error message
+- For Admin Dashboard page: st.title("Admin Dashboard")
+- Create two columns with st.columns: left for applicants table, right for logs
+- Query database for all applicants and display with st.dataframe
+- Make dataframe sortable and filterable with st.dataframe(use_container_width=True)
+- Query database for recent logs (last 50) and display
+- Add st.button("Check Inbox Now") that calls feedback_agent.process_inbox()
+- Add st.button("Send Solicitations") that calls solicitation_agent.process_pending_applicants()
+- Display result counts after manual triggers: st.info(f"Processed {count} emails")
+- Use st.experimental_rerun() or time.sleep() for auto-refresh
+- Consider using st.empty() for dynamic updates
+
+Deliverable
+- A Python module at src/app.py
+- Streamlit web application with form and dashboard
+- Database integration for applicant management
+- Manual triggers for testing agent workflows
+- Professional UI with clear navigation
+
+Implementation assumptions
+- Streamlit runs with: streamlit run src/app.py
+- Database is already initialized (init_db called on startup)
+- Email validation uses basic regex or email-validator package
+- Admin dashboard accessible without authentication (for demo purposes)
+- Auto-refresh uses st.experimental_rerun() with time-based condition
+- Manual triggers execute synchronously and show results immediately
