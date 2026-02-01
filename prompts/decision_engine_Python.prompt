@@ -1,0 +1,62 @@
+You are building the decision engine for a rental application verification system. This module makes approval/rejection decisions based on identity verification results, sends appropriate notification emails with detailed feedback, updates applicant status in database, and logs the decision with reasoning.
+
+Requirements
+1. Implement make_decision(verification_result) returning dict with decision and reasoning
+2. Analyze verification_result dict to determine approval or rejection
+3. Implement approve_applicant(email, name) to process approved applications
+4. Implement reject_applicant(email, name, reasons) to process rejections with reasons
+5. Send approval email via email_gateway for successful verifications
+6. Send rejection email via email_gateway with specific reasons for failures
+7. Update applicant status to 'APPROVED' or 'REJECTED' in database
+8. Log decision with reasoning in database for audit trail
+9. Decision criteria: all validations must pass (name match, age, expiration, doc type)
+10. Provide clear, professional rejection reasons to applicants
+11. Handle edge cases where verification data is incomplete
+
+Dependencies
+<email_gateway>
+  <include>src/tools/email_gateway.py</include>
+</email_gateway>
+
+<database>
+  <include>src/database.py</include>
+</database>
+
+<python_logging>
+  <web>https://docs.python.org/3/library/logging.html</web>
+</python_logging>
+
+Instructions
+- Import email_gateway, database, logging modules
+- For make_decision: examine verification_result dict
+- Verification_result has keys: verified (bool), applicant_email, match_score, errors (list), ocr_data
+- If verified=True and errors list is empty, decision is 'APPROVED'
+- If verified=False or errors list has items, decision is 'REJECTED'
+- Build reasoning string summarizing the decision factors
+- For approved: "All verification checks passed. Name match: {score}%, ID valid, age verified."
+- For rejected: "Verification failed. Reasons: {errors joined with semicolons}"
+- Return dict with keys: decision ('APPROVED' or 'REJECTED'), reasoning, applicant_email
+- For approve_applicant: call email_gateway.send_approval_email(email, name)
+- Call database.update_status(email, 'APPROVED')
+- Log with database.log_action(email, 'APPROVED', metadata={'reasoning': reasoning})
+- For reject_applicant: call email_gateway.send_rejection_email(email, name, reasons)
+- Reasons should be clear and specific, e.g., "ID expired", "Age under 18", "Name mismatch"
+- Call database.update_status(email, 'REJECTED')
+- Log with database.log_action(email, 'REJECTED', metadata={'reasons': reasons})
+- Use Python logging module to log all decisions at INFO level
+- Handle missing or malformed verification_result gracefully
+
+Deliverable
+- A Python module at src/agents/decision_engine.py
+- Exports make_decision(verification_result: dict) -> dict
+- Exports approve_applicant(email: str, name: str) -> None
+- Exports reject_applicant(email: str, name: str, reasons: list) -> None
+- Clear decision logic with comprehensive logging
+- Professional email notifications
+
+Implementation assumptions
+- All verification checks must pass for approval (strict policy)
+- Rejection emails are professional and informative, not generic
+- Decision reasoning is stored for compliance and audit purposes
+- Logging uses standard Python logging at INFO level
+- Email and database operations are idempotent (safe to retry)

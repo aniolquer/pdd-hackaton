@@ -1,0 +1,264 @@
+=========================================
+PDD Sync Validation Test
+=========================================
+
+Testing pdd sync --dry-run for all modules...
+
+=== Testing: config ===
+2026-02-01 00:10:28,115 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:10:28,136 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭───────── PDD Sync Dry Run ──────────╮
+│ Displaying sync analysis for config │
+╰─────────────────────────────────────╯
+
+--- Log for language: python ---
+--- Sync Log for config (python) ---
+[2026-02-01T00:09:16] N/A          | N/A | Est: $0.00
+[2026-02-01T00:09:22] N/A          | N/A | Est: $0.00
+--- End of Log ---
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+029Z.json (attach when reporting bugs)
+✓ PASSED: config
+
+=== Testing: database ===
+2026-02-01 00:10:36,372 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:10:36,393 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭────────── PDD Sync Dry Run ───────────╮
+│ Displaying sync analysis for database │
+╰───────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'database' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+038Z.json (attach when reporting bugs)
+✓ PASSED: database
+
+=== Testing: decision_engine ===
+2026-02-01 00:10:44,563 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:10:44,586 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭────────────── PDD Sync Dry Run ──────────────╮
+│ Displaying sync analysis for decision_engine │
+╰──────────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'decision_engine' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+046Z.json (attach when reporting bugs)
+✓ PASSED: decision_engine
+
+=== Testing: document_scanner ===
+2026-02-01 00:10:53,686 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:10:53,708 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭────────────── PDD Sync Dry Run ───────────────╮
+│ Displaying sync analysis for document_scanner │
+╰───────────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'document_scanner' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+055Z.json (attach when reporting bugs)
+✓ PASSED: document_scanner
+
+=== Testing: email_gateway ===
+2026-02-01 00:11:02,540 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:11:02,561 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭───────────── PDD Sync Dry Run ─────────────╮
+│ Displaying sync analysis for email_gateway │
+╰────────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'email_gateway' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+104Z.json (attach when reporting bugs)
+✓ PASSED: email_gateway
+
+=== Testing: feedback_agent ===
+2026-02-01 00:11:11,130 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:11:11,153 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭───────────── PDD Sync Dry Run ──────────────╮
+│ Displaying sync analysis for feedback_agent │
+╰─────────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'feedback_agent' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+112Z.json (attach when reporting bugs)
+✓ PASSED: feedback_agent
+
+=== Testing: identity_verifier ===
+2026-02-01 00:11:19,763 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:11:19,782 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭─────────────── PDD Sync Dry Run ───────────────╮
+│ Displaying sync analysis for identity_verifier │
+╰────────────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'identity_verifier' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+121Z.json (attach when reporting bugs)
+✓ PASSED: identity_verifier
+
+=== Testing: intake_ui ===
+2026-02-01 00:11:28,333 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:11:28,353 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭─────────── PDD Sync Dry Run ───────────╮
+│ Displaying sync analysis for intake_ui │
+╰────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'intake_ui' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+130Z.json (attach when reporting bugs)
+✓ PASSED: intake_ui
+
+=== Testing: orchestrator ===
+2026-02-01 00:11:37,369 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:11:37,390 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭──────────── PDD Sync Dry Run ─────────────╮
+│ Displaying sync analysis for orchestrator │
+╰───────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'orchestrator' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+139Z.json (attach when reporting bugs)
+✓ PASSED: orchestrator
+
+=== Testing: policy_validator ===
+2026-02-01 00:11:46,087 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:11:46,110 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭────────────── PDD Sync Dry Run ───────────────╮
+│ Displaying sync analysis for policy_validator │
+╰───────────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'policy_validator' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+147Z.json (attach when reporting bugs)
+✓ PASSED: policy_validator
+
+=== Testing: schema ===
+2026-02-01 00:11:55,056 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:11:55,079 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭───────── PDD Sync Dry Run ──────────╮
+│ Displaying sync analysis for schema │
+╰─────────────────────────────────────╯
+
+--- Log for language: sql ---
+No sync log found for 'schema' in language 'sql'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+156Z.json (attach when reporting bugs)
+✓ PASSED: schema
+
+=== Testing: seed_data ===
+2026-02-01 00:12:04,183 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:12:04,211 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭─────────── PDD Sync Dry Run ───────────╮
+│ Displaying sync analysis for seed_data │
+╰────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'seed_data' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+206Z.json (attach when reporting bugs)
+✓ PASSED: seed_data
+
+=== Testing: solicitation_agent ===
+2026-02-01 00:12:12,993 - pdd.llm_invoke - INFO - No local LLM model CSV found, will use package default
+2026-02-01 00:12:13,017 - pdd.llm_invoke - INFO - LiteLLM disk cache configured at /opt/pdd-repo/pdd/litellm_cache.sqlite
+╭─────────────── PDD Sync Dry Run ────────────────╮
+│ Displaying sync analysis for solicitation_agent │
+╰─────────────────────────────────────────────────╯
+
+--- Log for language: python ---
+No sync log found for 'solicitation_agent' in language 'python'.
+
+--- Command Execution Summary ---
+  Step 1 (sync): Cost: $0.000000, Model: 
+Total Estimated Cost: $0.000000
+-------------------------------------
+📦 Debug snapshot saved to 
+/tmp/pdd_job_rQq1S7bjx5fu5rgcqdyt_l8svxezb/.pdd/core_dumps/pdd-core-20260201T001
+214Z.json (attach when reporting bugs)
+✓ PASSED: solicitation_agent
+
+=========================================
+Summary
+=========================================
+Total modules tested: 13
+Successful: 13
+Failed: 0
+
+✓ All modules passed dry-run validation!

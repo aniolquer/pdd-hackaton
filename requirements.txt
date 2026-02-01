@@ -1,0 +1,33 @@
+# Core Dependencies
+python-dotenv>=1.0.0
+streamlit>=1.32.0
+
+# Email
+# (smtplib and imaplib are stdlib)
+
+# Document Processing & Vision
+requests>=2.31.0
+pillow>=10.2.0
+
+# Fuzzy Matching
+thefuzz[speedup]>=0.22.1
+python-Levenshtein>=0.25.0
+
+# PDF Generation (for seed data)
+reportlab>=4.0.9
+
+# Date/Time
+python-dateutil>=2.8.2
+
+# Async Support
+aiohttp>=3.9.3
+
+# Testing (optional but recommended)
+pytest>=8.0.0
+pytest-asyncio>=0.23.5
+pytest-mock>=3.12.0
+
+# Development
+black>=24.2.0
+flake8>=7.0.0
+mypy>=1.8.0

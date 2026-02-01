@@ -1,0 +1,43 @@
+You are building the configuration module for a rental application verification system. This module serves as the centralized configuration management layer, loading and validating environment variables from .env files using python-dotenv, and providing typed access to SMTP credentials, email addresses, Toolhouse API key, and Rtrvr API key throughout the application.
+
+Requirements
+1. Load environment variables from .env file using python-dotenv at module initialization
+2. Provide a get_config() function that returns a dictionary with all configuration values
+3. Implement validate_config() function that checks all required variables are present and raises descriptive errors if any are missing
+4. Required configuration keys: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, FROM_EMAIL, TOOLHOUSE_API_KEY, RTRVR_API_KEY
+5. Handle missing .env file gracefully with clear error messages
+6. Ensure configuration is validated on first import to fail fast on startup
+7. Return configuration values as appropriate Python types (int for port, str for others)
+
+Dependencies
+<python_dotenv_library>
+  <web>https://pypi.org/project/python-dotenv/</web>
+</python_dotenv_library>
+
+<python_os_module>
+  <web>https://docs.python.org/3/library/os.html</web>
+</python_os_module>
+
+Instructions
+- Import load_dotenv from dotenv and os module for environment variable access
+- Call load_dotenv() at module level to load .env file
+- Implement get_config() to return dict with keys: smtp_host, smtp_port, smtp_user, smtp_password, from_email, toolhouse_api_key, rtrvr_api_key
+- Use os.getenv() with appropriate defaults or raise exceptions for required values
+- Implement validate_config() to check all required environment variables are set
+- Convert SMTP_PORT to integer, validate it's a valid port number (1-65535)
+- Raise ValueError with descriptive message listing all missing variables if validation fails
+- Call validate_config() at module initialization to ensure configuration is valid on import
+- Consider creating a Config dataclass or TypedDict for better type safety
+
+Deliverable
+- A Python module at src/config.py
+- Exports get_config() -> dict function
+- Exports validate_config() -> None function (raises on invalid config)
+- Automatically validates configuration on import
+- Clear error messages for missing or invalid configuration
+
+Implementation assumptions
+- .env file is located in project root directory
+- All API keys are provided as strings in environment variables
+- SMTP configuration uses standard Gmail SMTP settings
+- Application should fail fast on startup if configuration is invalid

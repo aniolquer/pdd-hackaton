@@ -1,0 +1,62 @@
+You are building the seed data script for a rental application verification system. This Python script uses ReportLab to generate a simple PDF with the 3 compliance rules (ID not expired, 18+ age requirement, accepted document types), outputting to src/mock_data/policy.pdf for Rtrvr indexing.
+
+Requirements
+1. Generate PDF document with rental policy rules using ReportLab
+2. Include 3 main compliance rules clearly formatted
+3. Rule 1: "All identification documents must not be expired"
+4. Rule 2: "Applicants must be 18 years of age or older"
+5. Rule 3: "Accepted document types: Driver's License, State ID, Passport"
+6. Output PDF to src/mock_data/policy.pdf
+7. Create src/mock_data directory if it doesn't exist
+8. Use professional formatting with headers, sections, bullet points
+9. Include title: "Rental Application Policy - Identity Verification Requirements"
+10. Add footer with date generated
+11. Exit with code 0 on success, 1 on failure
+
+Dependencies
+<reportlab_docs>
+  <web>https://www.reportlab.com/docs/reportlab-userguide.pdf</web>
+</reportlab_docs>
+
+<pdf_generation_tutorial>
+  <web>https://www.blog.pythonlibrary.org/2018/06/05/creating-pdfs-with-pyfpdf-and-python/</web>
+</pdf_generation_tutorial>
+
+Instructions
+- Import reportlab.lib.pagesizes, reportlab.platypus, reportlab.lib.styles
+- Import os, sys, datetime modules
+- Create src/mock_data directory with os.makedirs(exist_ok=True)
+- Use SimpleDocTemplate for PDF creation
+- Define page size as LETTER (8.5 x 11 inches)
+- Create Story list to hold document elements
+- Add title using Paragraph with style='Title'
+- Add introductory paragraph explaining the policy purpose
+- Create section for each compliance rule with style='Heading2'
+- Rule sections:
+  - "Document Expiration Requirements"
+    - "All submitted identification documents must be current and not expired. Expired documents will not be accepted."
+  - "Age Requirements"
+    - "Applicants must be at least 18 years of age at the time of application. Date of birth will be verified from submitted identification."
+  - "Accepted Document Types"
+    - "The following forms of identification are accepted:"
+    - Bullet list: Driver's License, State ID Card, Passport
+- Add footer paragraph with: f"Policy generated on {datetime.date.today()}"
+- Use Spacer elements for spacing between sections
+- Call doc.build(Story) to generate PDF
+- Print success message: "Policy PDF generated at src/mock_data/policy.pdf"
+- Exit with sys.exit(0) on success, sys.exit(1) on exception
+- Wrap in try/except to catch ReportLab errors
+
+Deliverable
+- A Python script at scripts/seed_data.py
+- Generates professional PDF document
+- Clear, readable compliance rules for Rtrvr indexing
+- Creates output directory if needed
+- Proper exit codes for success/failure
+
+Implementation assumptions
+- ReportLab installed via pip: reportlab
+- PDF will be indexed by Rtrvr.ai for policy questions
+- Simple, clear formatting for OCR and semantic search
+- No images or complex layouts needed
+- Script run once during setup: python scripts/seed_data.py

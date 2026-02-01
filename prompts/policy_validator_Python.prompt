@@ -1,0 +1,64 @@
+You are building the policy validator module for a rental application verification system. This module queries Rtrvr.ai index of the rental policy PDF to validate compliance rules, checking ID expiration, age requirements, and document type acceptability. It uses semantic search to match extracted data against policy requirements.
+
+Requirements
+1. Integrate with Rtrvr.ai API to query indexed rental policy document
+2. Implement check_policy_rules(query) to ask natural language questions about policy
+3. Implement validate_expiration(expiration_date) returning (is_valid, reason) tuple
+4. Implement validate_age(date_of_birth) returning (is_valid, reason) tuple
+5. Implement validate_document_type(doc_type) returning (is_valid, reason) tuple
+6. Policy rules: ID must not be expired, applicant must be 18+, accepted doc types: driver's license, state ID, passport
+7. Use semantic search via Rtrvr to answer policy questions
+8. Parse and validate dates using Python datetime module
+9. Return clear, human-readable reasons for validation failures
+10. Handle API errors and missing data gracefully
+11. Use Rtrvr API key from config module
+
+Dependencies
+<config>
+  <include>src/config.py</include>
+</config>
+
+<rtrvr_api_docs>
+  <web>https://rtrvr.ai/docs</web>
+</rtrvr_api_docs>
+
+<python_datetime>
+  <web>https://docs.python.org/3/library/datetime.html</web>
+</python_datetime>
+
+Instructions
+- Import requests, datetime, config modules
+- Use config.get_config() to retrieve Rtrvr API key
+- For check_policy_rules: send natural language query to Rtrvr API, return text answer
+- Rtrvr API endpoint for querying indexed documents (refer to docs for exact endpoint)
+- Include API key in request headers
+- For validate_expiration: parse expiration_date string to datetime, compare with today's date
+- Accept date formats: YYYY-MM-DD, MM/DD/YYYY, DD/MM/YYYY
+- Return (False, "ID expired on {date}") if expiration date is in the past
+- Return (True, "ID valid until {date}") if expiration date is in the future
+- For validate_age: parse date_of_birth, calculate age, check if >= 18 years
+- Return (False, "Applicant is {age} years old, must be 18+") if under 18
+- Return (True, "Applicant is {age} years old") if 18 or older
+- For validate_document_type: check if doc_type is in accepted list
+- Accepted types (case-insensitive): "driver's license", "driver license", "state id", "passport"
+- Return (False, "Document type '{doc_type}' not accepted") if invalid
+- Return (True, "Document type '{doc_type}' accepted") if valid
+- Use check_policy_rules as fallback for complex validation questions
+- Handle date parsing errors gracefully, return (False, "Invalid date format")
+- Log all validation checks and results
+
+Deliverable
+- A Python module at src/tools/policy_validator.py
+- Exports check_policy_rules(query: str) -> str
+- Exports validate_expiration(expiration_date: str) -> tuple[bool, str]
+- Exports validate_age(date_of_birth: str) -> tuple[bool, str]
+- Exports validate_document_type(doc_type: str) -> tuple[bool, str]
+- Clear, human-readable validation messages
+- Robust date parsing and error handling
+
+Implementation assumptions
+- Rtrvr.ai index contains the rental policy PDF with rules
+- Policy PDF clearly states: 18+ age requirement, no expired IDs, accepted document types
+- Dates can be in multiple formats; normalize to datetime for comparison
+- Semantic search via Rtrvr can answer questions like "What is the age requirement?"
+- API rate limiting handled with retry logic if needed

@@ -1,0 +1,68 @@
+You are building the identity verifier module for a rental application verification system. This module orchestrates document scanning and fuzzy name matching to verify applicant identity, using TheFuzz library for fuzzy string matching between application name and ID name, and handling variations in name formatting and middle names.
+
+Requirements
+1. Implement verify_identity(applicant_email, image_path) returning dict with verification result and details
+2. Fetch applicant data from database using email
+3. Scan ID document using document_scanner module
+4. Validate all extracted fields using policy_validator module
+5. Perform fuzzy name matching between applicant name and ID name using TheFuzz
+6. Implement fuzzy_match_name(name1, name2) returning (match_score, is_match) tuple
+7. Implement validate_all_fields(ocr_data, applicant_name) returning (is_valid, list of errors)
+8. Require minimum 80% fuzzy match score for name verification
+9. Handle name variations: middle names, suffixes, nicknames, spacing
+10. Return comprehensive verification result with pass/fail status and detailed reasons
+11. Log all verification attempts with results
+
+Dependencies
+<document_scanner>
+  <include>src/tools/document_scanner.py</include>
+</document_scanner>
+
+<policy_validator>
+  <include>src/tools/policy_validator.py</include>
+</policy_validator>
+
+<database>
+  <include>src/database.py</include>
+</database>
+
+<thefuzz_library>
+  <web>https://github.com/seatgeek/thefuzz</web>
+</thefuzz_library>
+
+<fuzzywuzzy_tutorial>
+  <web>https://chairnerd.seatgeek.com/fuzzywuzzy-fuzzy-string-matching-in-python/</web>
+</fuzzywuzzy_tutorial>
+
+Instructions
+- Import document_scanner, policy_validator, database, and thefuzz.fuzz modules
+- For verify_identity: query database to get applicant record by email
+- Call document_scanner.scan_document(image_path) to extract ID data
+- Call validate_all_fields to check all policy rules
+- Perform fuzzy name match between applicant name and ID name
+- Return dict with keys: verified (bool), applicant_email, match_score, errors (list), ocr_data
+- For fuzzy_match_name: use fuzz.token_sort_ratio for name comparison
+- Normalize names before matching: lowercase, remove extra spaces, handle punctuation
+- Consider match successful if score >= 80
+- For validate_all_fields: collect all validation errors from policy_validator
+- Call policy_validator.validate_expiration, validate_age, validate_document_type
+- Check if name match score meets threshold
+- Return list of error messages for any failed validations
+- Handle missing OCR fields gracefully (treat as validation failure)
+- Log verification attempt with database.log_action
+- Return verification result even if some checks fail (don't raise exceptions)
+
+Deliverable
+- A Python module at src/agents/identity_verifier.py
+- Exports verify_identity(applicant_email: str, image_path: str) -> dict
+- Exports fuzzy_match_name(name1: str, name2: str) -> tuple[int, bool]
+- Exports validate_all_fields(ocr_data: dict, applicant_name: str) -> tuple[bool, list]
+- Comprehensive verification with detailed error reporting
+- Fuzzy matching for name variations
+
+Implementation assumptions
+- TheFuzz (formerly FuzzyWuzzy) library installed via pip
+- Token sort ratio is best for name matching (handles word order)
+- 80% threshold balances false positives and false negatives
+- All validation errors are collected before returning result
+- Verification result stored in database logs for audit trail

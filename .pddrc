@@ -1,0 +1,123 @@
+version: "1.0"
+
+contexts:
+  # ============================================================
+  # FOUNDATION - CONFIG & DATABASE
+  # ============================================================
+
+  config:
+    paths: ["*config*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/config.py"
+
+  database:
+    paths: ["*database*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/database.py"
+
+  # ============================================================
+  # TOOLS
+  # ============================================================
+
+  email_gateway:
+    paths: ["*email_gateway*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/tools/email_gateway.py"
+
+  document_scanner:
+    paths: ["*document_scanner*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/tools/document_scanner.py"
+
+  policy_validator:
+    paths: ["*policy_validator*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/tools/policy_validator.py"
+
+  # ============================================================
+  # AGENTS
+  # ============================================================
+
+  identity_verifier:
+    paths: ["*identity_verifier*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/agents/identity_verifier.py"
+
+  solicitation_agent:
+    paths: ["*solicitation_agent*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/agents/solicitation_agent.py"
+
+  feedback_agent:
+    paths: ["*feedback_agent*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/agents/feedback_agent.py"
+
+  decision_engine:
+    paths: ["*decision_engine*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/agents/decision_engine.py"
+
+  # ============================================================
+  # ORCHESTRATION & UI
+  # ============================================================
+
+  orchestrator:
+    paths: ["*orchestrator*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/orchestrator.py"
+
+  intake_ui:
+    paths: ["*intake_ui*"]
+    defaults:
+      outputs:
+        code:
+          path: "src/app.py"
+
+  # ============================================================
+  # DATA & SCRIPTS
+  # ============================================================
+
+  schema:
+    paths: ["*schema*"]
+    defaults:
+      outputs:
+        code:
+          path: "data/schema.sql"
+
+  seed_data:
+    paths: ["*seed_data*"]
+    defaults:
+      outputs:
+        code:
+          path: "scripts/seed_data.py"
+
+  # ============================================================
+  # DEFAULT FALLBACK
+  # ============================================================
+  # CRITICAL: prompts_dir goes ONLY here, not in other contexts!
+
+  default:
+    defaults:
+      prompts_dir: "prompts/"
+      generate_output_path: "src/"

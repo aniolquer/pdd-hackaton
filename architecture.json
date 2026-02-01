@@ -1,0 +1,631 @@
+[
+  {
+    "reason": "Centralized configuration management for API keys and environment variables",
+    "description": "Loads and validates environment variables from .env file using python-dotenv. Provides typed access to SMTP credentials, email addresses, Toolhouse API key, and Rtrvr API key. Validates all required variables are present on startup.",
+    "dependencies": [],
+    "priority": 1,
+    "filename": "config_Python.prompt",
+    "filepath": "src/config.py",
+    "tags": [
+      "config",
+      "foundation"
+    ],
+    "context_urls": [
+      {
+        "url": "https://pypi.org/project/python-dotenv/",
+        "purpose": "python-dotenv library for loading .env files"
+      },
+      {
+        "url": "https://docs.python.org/3/library/os.html",
+        "purpose": "Python os module for environment variable access"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "get_config",
+            "signature": "def get_config() -> dict",
+            "returns": "dict with all config values"
+          },
+          {
+            "name": "validate_config",
+            "signature": "def validate_config() -> None",
+            "returns": "None, raises if invalid"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "SQLite database initialization and connection management",
+    "description": "Creates SQLite database schema with applicants and logs tables. Provides context manager for database connections, parameterized query execution, and transaction handling. Implements connection pooling pattern for concurrent access.",
+    "dependencies": [],
+    "priority": 2,
+    "filename": "database_Python.prompt",
+    "filepath": "src/database.py",
+    "tags": [
+      "database",
+      "foundation"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.python.org/3/library/sqlite3.html",
+        "purpose": "Python sqlite3 module documentation"
+      },
+      {
+        "url": "https://docs.python.org/3/library/sqlite3.html#sqlite3-howto-row-factory",
+        "purpose": "Row factory for dict-like row access"
+      },
+      {
+        "url": "https://www.sqlite.org/lang_createtable.html",
+        "purpose": "SQLite CREATE TABLE syntax"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "init_db",
+            "signature": "def init_db() -> None",
+            "returns": "None"
+          },
+          {
+            "name": "get_connection",
+            "signature": "def get_connection() -> sqlite3.Connection",
+            "returns": "database connection"
+          },
+          {
+            "name": "execute_query",
+            "signature": "def execute_query(query: str, params: tuple) -> list",
+            "returns": "query results"
+          },
+          {
+            "name": "insert_applicant",
+            "signature": "def insert_applicant(full_name: str, email: str, unit_number: str) -> int",
+            "returns": "applicant_id"
+          },
+          {
+            "name": "update_status",
+            "signature": "def update_status(email: str, status: str) -> None",
+            "returns": "None"
+          },
+          {
+            "name": "log_action",
+            "signature": "def log_action(email: str, action: str, metadata: dict) -> None",
+            "returns": "None"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Email sending and receiving functionality using SMTP and IMAP",
+    "description": "Handles email communication via Gmail SMTP with TLS encryption. Sends welcome emails, document requests, approval/rejection notifications. Monitors inbox via IMAP for user replies and extracts attachments. Implements MIME multipart formatting for rich email content.",
+    "dependencies": [
+      "config_Python.prompt"
+    ],
+    "priority": 3,
+    "filename": "email_gateway_Python.prompt",
+    "filepath": "src/tools/email_gateway.py",
+    "tags": [
+      "tools",
+      "email",
+      "communication"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.python.org/3/library/smtplib.html",
+        "purpose": "Python smtplib for sending email"
+      },
+      {
+        "url": "https://docs.python.org/3/library/email.mime.html",
+        "purpose": "MIME multipart email formatting"
+      },
+      {
+        "url": "https://docs.python.org/3/library/imaplib.html",
+        "purpose": "Python imaplib for receiving email"
+      },
+      {
+        "url": "https://realpython.com/python-send-email/",
+        "purpose": "Tutorial on sending emails with Python"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "send_email",
+            "signature": "def send_email(to_address: str, subject: str, body: str) -> bool",
+            "returns": "success status"
+          },
+          {
+            "name": "send_welcome_email",
+            "signature": "def send_welcome_email(to_address: str, name: str) -> bool",
+            "returns": "success status"
+          },
+          {
+            "name": "send_approval_email",
+            "signature": "def send_approval_email(to_address: str, name: str) -> bool",
+            "returns": "success status"
+          },
+          {
+            "name": "send_rejection_email",
+            "signature": "def send_rejection_email(to_address: str, name: str, reason: str) -> bool",
+            "returns": "success status"
+          },
+          {
+            "name": "check_inbox",
+            "signature": "def check_inbox() -> list",
+            "returns": "list of unread emails with attachments"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Document OCR and text extraction using Toolhouse vision API",
+    "description": "Integrates with Toolhouse.ai vision API to perform OCR on uploaded ID documents. Extracts structured data including name, date of birth, expiration date, and document type. Handles image preprocessing, quality validation, and error recovery for unreadable documents.",
+    "dependencies": [
+      "config_Python.prompt"
+    ],
+    "priority": 4,
+    "filename": "document_scanner_Python.prompt",
+    "filepath": "src/tools/document_scanner.py",
+    "tags": [
+      "tools",
+      "ocr",
+      "vision"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.toolhouse.ai/",
+        "purpose": "Toolhouse.ai API documentation"
+      },
+      {
+        "url": "https://docs.python.org/3/library/json.html",
+        "purpose": "JSON parsing for API responses"
+      },
+      {
+        "url": "https://requests.readthedocs.io/",
+        "purpose": "Python requests library for HTTP calls"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "scan_document",
+            "signature": "def scan_document(image_path: str) -> dict",
+            "returns": "dict with extracted fields (name, dob, expiration, doc_type)"
+          },
+          {
+            "name": "validate_image_quality",
+            "signature": "def validate_image_quality(image_path: str) -> bool",
+            "returns": "True if image is readable"
+          },
+          {
+            "name": "extract_text",
+            "signature": "def extract_text(image_path: str) -> str",
+            "returns": "raw OCR text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Policy compliance validation using Rtrvr.ai knowledge base",
+    "description": "Queries Rtrvr.ai index of the rental policy PDF to validate compliance rules. Checks ID expiration, age requirements, and document type acceptability. Uses semantic search to match extracted data against policy requirements.",
+    "dependencies": [
+      "config_Python.prompt"
+    ],
+    "priority": 5,
+    "filename": "policy_validator_Python.prompt",
+    "filepath": "src/tools/policy_validator.py",
+    "tags": [
+      "tools",
+      "validation",
+      "compliance"
+    ],
+    "context_urls": [
+      {
+        "url": "https://rtrvr.ai/docs",
+        "purpose": "Rtrvr.ai API documentation"
+      },
+      {
+        "url": "https://docs.python.org/3/library/datetime.html",
+        "purpose": "Python datetime for date validation"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "check_policy_rules",
+            "signature": "def check_policy_rules(query: str) -> str",
+            "returns": "policy answer from Rtrvr"
+          },
+          {
+            "name": "validate_expiration",
+            "signature": "def validate_expiration(expiration_date: str) -> tuple[bool, str]",
+            "returns": "tuple of (is_valid, reason)"
+          },
+          {
+            "name": "validate_age",
+            "signature": "def validate_age(date_of_birth: str) -> tuple[bool, str]",
+            "returns": "tuple of (is_valid, reason)"
+          },
+          {
+            "name": "validate_document_type",
+            "signature": "def validate_document_type(doc_type: str) -> tuple[bool, str]",
+            "returns": "tuple of (is_valid, reason)"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Identity verification logic combining OCR and name matching",
+    "description": "Orchestrates document scanning and fuzzy name matching to verify applicant identity. Uses TheFuzz library for fuzzy string matching between application name and ID name. Handles variations in name formatting and middle names.",
+    "dependencies": [
+      "document_scanner_Python.prompt",
+      "policy_validator_Python.prompt",
+      "database_Python.prompt"
+    ],
+    "priority": 6,
+    "filename": "identity_verifier_Python.prompt",
+    "filepath": "src/agents/identity_verifier.py",
+    "tags": [
+      "agents",
+      "verification",
+      "business-logic"
+    ],
+    "context_urls": [
+      {
+        "url": "https://github.com/seatgeek/thefuzz",
+        "purpose": "TheFuzz (FuzzyWuzzy) for fuzzy string matching"
+      },
+      {
+        "url": "https://chairnerd.seatgeek.com/fuzzywuzzy-fuzzy-string-matching-in-python/",
+        "purpose": "FuzzyWuzzy tutorial for name matching"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "verify_identity",
+            "signature": "def verify_identity(applicant_email: str, image_path: str) -> dict",
+            "returns": "dict with verification result and details"
+          },
+          {
+            "name": "fuzzy_match_name",
+            "signature": "def fuzzy_match_name(name1: str, name2: str) -> tuple[int, bool]",
+            "returns": "tuple of (match_score, is_match)"
+          },
+          {
+            "name": "validate_all_fields",
+            "signature": "def validate_all_fields(ocr_data: dict, applicant_name: str) -> tuple[bool, list]",
+            "returns": "tuple of (is_valid, list of errors)"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Solicitation agent sends initial welcome and document request emails",
+    "description": "Detects new applicants in PENDING status and sends personalized welcome emails requesting ID documents. Implements retry logic for failed email sends and logs all communication attempts.",
+    "dependencies": [
+      "email_gateway_Python.prompt",
+      "database_Python.prompt"
+    ],
+    "priority": 7,
+    "filename": "solicitation_agent_Python.prompt",
+    "filepath": "src/agents/solicitation_agent.py",
+    "tags": [
+      "agents",
+      "email",
+      "workflow"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.python.org/3/library/time.html",
+        "purpose": "Python time module for delays and retries"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "process_pending_applicants",
+            "signature": "def process_pending_applicants() -> int",
+            "returns": "count of emails sent"
+          },
+          {
+            "name": "send_document_request",
+            "signature": "def send_document_request(applicant_id: int, email: str, name: str) -> bool",
+            "returns": "success status"
+          },
+          {
+            "name": "mark_solicited",
+            "signature": "def mark_solicited(email: str) -> None",
+            "returns": "None"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Feedback agent monitors inbox and handles user responses",
+    "description": "Polls email inbox for replies, distinguishes between text-only and image attachments. Sends reminder emails if no attachment is provided. Triggers identity verification when valid image is received.",
+    "dependencies": [
+      "email_gateway_Python.prompt",
+      "identity_verifier_Python.prompt",
+      "database_Python.prompt"
+    ],
+    "priority": 8,
+    "filename": "feedback_agent_Python.prompt",
+    "filepath": "src/agents/feedback_agent.py",
+    "tags": [
+      "agents",
+      "email",
+      "workflow"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.python.org/3/library/email.html",
+        "purpose": "Python email module for parsing messages"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "process_inbox",
+            "signature": "def process_inbox() -> int",
+            "returns": "count of messages processed"
+          },
+          {
+            "name": "handle_email_reply",
+            "signature": "def handle_email_reply(email_data: dict) -> None",
+            "returns": "None"
+          },
+          {
+            "name": "extract_attachment",
+            "signature": "def extract_attachment(email_data: dict) -> str",
+            "returns": "path to saved attachment or None"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Decision engine evaluates verification results and sends final notifications",
+    "description": "Makes approval/rejection decisions based on identity verification results. Sends appropriate notification emails with detailed feedback. Updates applicant status in database and logs the decision with reasoning.",
+    "dependencies": [
+      "email_gateway_Python.prompt",
+      "database_Python.prompt"
+    ],
+    "priority": 9,
+    "filename": "decision_engine_Python.prompt",
+    "filepath": "src/agents/decision_engine.py",
+    "tags": [
+      "agents",
+      "business-logic",
+      "workflow"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.python.org/3/library/logging.html",
+        "purpose": "Python logging for audit trail"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "make_decision",
+            "signature": "def make_decision(verification_result: dict) -> dict",
+            "returns": "dict with decision and reasoning"
+          },
+          {
+            "name": "approve_applicant",
+            "signature": "def approve_applicant(email: str, name: str) -> None",
+            "returns": "None"
+          },
+          {
+            "name": "reject_applicant",
+            "signature": "def reject_applicant(email: str, name: str, reasons: list) -> None",
+            "returns": "None"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Event loop orchestrator coordinates all agents in the workflow",
+    "description": "Asyncio-based event loop that coordinates solicitation, feedback, and decision agents. Implements polling intervals, error recovery, and graceful shutdown. Ensures agents run in correct sequence with proper state transitions.",
+    "dependencies": [
+      "solicitation_agent_Python.prompt",
+      "feedback_agent_Python.prompt",
+      "decision_engine_Python.prompt",
+      "database_Python.prompt"
+    ],
+    "priority": 10,
+    "filename": "orchestrator_Python.prompt",
+    "filepath": "src/orchestrator.py",
+    "tags": [
+      "orchestration",
+      "async",
+      "workflow"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.python.org/3/library/asyncio.html",
+        "purpose": "Python asyncio for event loop"
+      },
+      {
+        "url": "https://docs.python.org/3/library/asyncio-task.html",
+        "purpose": "Asyncio tasks and coroutines"
+      },
+      {
+        "url": "https://realpython.com/async-io-python/",
+        "purpose": "Asyncio tutorial for async workflows"
+      }
+    ],
+    "interface": {
+      "type": "module",
+      "module": {
+        "functions": [
+          {
+            "name": "run_event_loop",
+            "signature": "async def run_event_loop() -> None",
+            "returns": "None"
+          },
+          {
+            "name": "poll_agents",
+            "signature": "async def poll_agents() -> None",
+            "returns": "None"
+          },
+          {
+            "name": "start_orchestrator",
+            "signature": "def start_orchestrator() -> None",
+            "returns": "None"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Streamlit web UI for applicant intake and status monitoring",
+    "description": "Simple web form with fields for name, email, and unit number. Displays applicant dashboard with status tracking. Provides admin view of all applications and logs. Includes manual trigger for inbox polling during testing.",
+    "dependencies": [
+      "database_Python.prompt",
+      "orchestrator_Python.prompt"
+    ],
+    "priority": 11,
+    "filename": "intake_ui_Python.prompt",
+    "filepath": "src/app.py",
+    "tags": [
+      "frontend",
+      "streamlit",
+      "ui"
+    ],
+    "context_urls": [
+      {
+        "url": "https://docs.streamlit.io/",
+        "purpose": "Streamlit documentation"
+      },
+      {
+        "url": "https://docs.streamlit.io/library/api-reference/widgets",
+        "purpose": "Streamlit widgets for forms"
+      },
+      {
+        "url": "https://docs.streamlit.io/library/api-reference/session-state",
+        "purpose": "Streamlit session state management"
+      },
+      {
+        "url": "https://docs.streamlit.io/library/api-reference/data/st.dataframe",
+        "purpose": "Streamlit dataframe for displaying applicants"
+      }
+    ],
+    "interface": {
+      "type": "page",
+      "page": {
+        "route": "/",
+        "params": [],
+        "dataSources": [
+          {
+            "kind": "api",
+            "source": "database.py",
+            "method": "get_all_applicants",
+            "description": "Fetch all applicants from SQLite"
+          },
+          {
+            "kind": "api",
+            "source": "database.py",
+            "method": "get_logs",
+            "description": "Fetch interaction logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "reason": "Database schema SQL script for initializing SQLite tables",
+    "description": "SQL script defining applicants and logs tables with proper constraints, indexes, and default values. Includes CREATE TABLE IF NOT EXISTS statements for idempotent initialization.",
+    "dependencies": [],
+    "priority": 12,
+    "filename": "schema_SQL.prompt",
+    "filepath": "data/schema.sql",
+    "tags": [
+      "database",
+      "schema",
+      "sql"
+    ],
+    "context_urls": [
+      {
+        "url": "https://www.sqlite.org/lang_createtable.html",
+        "purpose": "SQLite CREATE TABLE syntax"
+      },
+      {
+        "url": "https://www.sqlite.org/lang_createindex.html",
+        "purpose": "SQLite CREATE INDEX syntax"
+      }
+    ],
+    "interface": {
+      "type": "config",
+      "config": {
+        "keys": []
+      }
+    }
+  },
+  {
+    "reason": "Seed data script to generate mock policy PDF for Rtrvr indexing",
+    "description": "Python script using ReportLab to generate a simple PDF with the 3 compliance rules (ID not expired, 18+ age requirement, accepted document types). Outputs to src/mock_data/policy.pdf for Rtrvr indexing.",
+    "dependencies": [],
+    "priority": 13,
+    "filename": "seed_data_Python.prompt",
+    "filepath": "scripts/seed_data.py",
+    "tags": [
+      "setup",
+      "data",
+      "pdf"
+    ],
+    "context_urls": [
+      {
+        "url": "https://www.reportlab.com/docs/reportlab-userguide.pdf",
+        "purpose": "ReportLab PDF generation"
+      },
+      {
+        "url": "https://www.blog.pythonlibrary.org/2018/06/05/creating-pdfs-with-pyfpdf-and-python/",
+        "purpose": "Tutorial on PDF generation in Python"
+      }
+    ],
+    "interface": {
+      "type": "cli",
+      "cli": {
+        "commands": [
+          {
+            "name": "generate_policy_pdf",
+            "args": [],
+            "flags": [],
+            "exitCodes": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  }
+]
