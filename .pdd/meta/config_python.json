@@ -1,0 +1,10 @@
+{
+  "pdd_version": "0.0.135",
+  "timestamp": "2026-02-01T01:16:07.095226+00:00",
+  "command": "example",
+  "prompt_hash": "660dc607817296d17198b7fccb480296639c17a139e65380f3b4b9e10c9819bc",
+  "code_hash": "2423ec469ca2e158634e37032ae511a3b826519a8714b39ad0270c000659f671",
+  "example_hash": "0789e85f247cd24e3ad2c00d4eb9ccd1db0bf113aea4650c7f8d2d247f141a65",
+  "test_hash": null,
+  "test_files": {}
+}
