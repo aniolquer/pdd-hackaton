@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "pdd_version": "0.0.135",
+  "timestamp_utc": "20260201T013351Z",
+  "argv": [
+    "--context",
+    "database",
+    "--force",
+    "sync",
+    "database",
+    "--agentic",
+    "--budget",
+    "20",
+    "--max-attempts",
+    "3"
+  ],
+  "cwd": "/tmp/pdd_connect_45975d61_upsv7whf",
+  "platform": {
+    "system": "Linux",
+    "release": "6.9.12",
+    "version": "#1 SMP Tue Nov 4 01:12:46 UTC 2025",
+    "python": "3.12.3 (main, Jan  8 2026, 11:30:50) [GCC 13.3.0]"
+  },
+  "global_options": {
+    "force": true,
+    "strength": 1.0,
+    "temperature": 0.0,
+    "time": 0.25,
+    "verbose": false,
+    "quiet": false,
+    "local": false,
+    "context": "database",
+    "output_cost": null,
+    "review_examples": false
+  },
+  "invoked_subcommands": [
+    "sync"
+  ],
+  "total_cost": 0.0,
+  "steps": [
+    {
+      "step": 1,
+      "command": "sync",
+      "cost": 0.0,
+      "model": ""
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "PDD_BOT_USERNAME": "prompt-driven-github[bot]",
+    "PATH": "/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "PDD_OUTPUT_COST_PATH": "/tmp/pdd_costs.csv",
+    "PDD_PATH": "/opt/pdd-repo/pdd",
+    "PDD_JWT_TOKEN": "<redacted>",
+    "PDD_AUTO_UPDATE": "false",
+    "PDD_ENV": "prod",
+    "PDD_FORCE": "1",
+    "PDD_SKIP_UPDATE_CHECK": "1"
+  },
+  "file_contents": {
+    ".pdd/meta/config_python.json": "{\n  \"pdd_version\": \"0.0.135\",\n  \"timestamp\": \"2026-02-01T01:16:07.095226+00:00\",\n  \"command\": \"example\",\n  \"prompt_hash\": \"660dc607817296d17198b7fccb480296639c17a139e65380f3b4b9e10c9819bc\",\n  \"code_hash\": \"2423ec469ca2e158634e37032ae511a3b826519a8714b39ad0270c000659f671\",\n  \"example_hash\": \"0789e85f247cd24e3ad2c00d4eb9ccd1db0bf113aea4650c7f8d2d247f141a65\",\n  \"test_hash\": null,\n  \"test_files\": {}\n}",
+    ".pdd/meta/database_python.json": "{\n  \"pdd_version\": \"0.0.135\",\n  \"timestamp\": \"2026-02-01T01:18:12.973567+00:00\",\n  \"command\": \"example\",\n  \"prompt_hash\": \"7889f3d78d50ac88e187946e823b0be3a1050f25d0483caa15ff37ffb0e60fdf\",\n  \"code_hash\": \"9e4ae9ef3704703a1a949bc92b1c7950b6eadd31377f9cf1433c43cc61aabf29\",\n  \"example_hash\": \"926551ef8e4fe9389896fd3ce5d8cfd4c3e3a36d21c55a8a318019e016602b69\",\n  \"test_hash\": null,\n  \"test_files\": {}\n}"
+  },
+  "terminal_output": "=== STDOUT ===\n\u256d\u2500 PDD Sync Starting \u2500\u256e\n\u2502 Basename: database  \u2502\n\u2502 Languages: python   \u2502\n\u2502 Budget: $20.00      \u2502\n\u2502 Max Attempts: 3     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\n\ud83d\ude80 Syncing for language: python...\nRunning sync in headless mode (CI/non-TTY environment)...\nUsing .pddrc context: database\nInput files:\n  prompt_file     \n/tmp/pdd_connect_45975d61_upsv7whf/prompts/database_Python.prompt\n  code_file       /tmp/pdd_connect_45975d61_upsv7whf/src/database.py\n  program_file    \n/tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py\n  error_file      /tmp/pdd_connect_45975d61_upsv7whf/crash.log\nOutput files:\n  output          /tmp/pdd_connect_45975d61_upsv7whf/src/database.py\n  output_program  \n/tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py\nDetected language: python\nBasename: database\nAttempting to restore original files as the process did not succeed.\nRestored src/database.py and examples/database_example.py from initial backups.\nAttempting agentic fallback \n(prompt_file='/tmp/pdd_connect_45975d61_upsv7whf/prompts/database_Python.prompt'\n)...\nStarting agentic crash fallback (explore mode)...\nPrompt file : /tmp/pdd_connect_45975d61_upsv7whf/prompts/database_Python.prompt\nCode file   : /tmp/pdd_connect_45975d61_upsv7whf/src/database.py\nProgram file: /tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py\nProject root: /tmp/pdd_connect_45975d61_upsv7whf\nAvailable agent providers: anthropic\nSuccessfully loaded prompt: agentic_crash_explore_LLM\nAttempting provider: anthropic for task 'agentic_crash_explore'\nWaiting 5.0s before retry...\nRetry 2/3 for anthropic (task: agentic_crash_explore)\nWaiting 10.0s before retry...\nRetry 3/3 for anthropic (task: agentic_crash_explore)\nProvider anthropic failed after 3 attempts: Exit code 1: \nWarning: Agent output was not valid JSON; using raw output as message.\nVerifying crash fix by running: python \n/tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py \n(cwd=/tmp/pdd_connect_45975d61_upsv7whf)\nVerification run failed.\nTraceback (most recent call last):\n  File \"/tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py\", line \n10, in <module>\n    import database\nModuleNotFoundError: No module named 'database'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py\", line \n13, in <module>\n    import database\nModuleNotFoundError: No module named 'database'\nAgentic crash fallback completed. Success=False\nAgentic fallback failed: All agent providers failed\n\nVerification run failed; the program still crashes or exits with an error.\n\nVerification details:\nProgram '/tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py' exited\nwith status 1.\nTraceback (most recent call last):\n  File \"/tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py\", line \n10, in <module>\n    import database\nModuleNotFoundError: No module named 'database'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py\", line \n13, in <module>\n    import database\nModuleNotFoundError: No module named 'database'\nAgent modified 1 file(s):\n  \u2022 .git/index\nCrash fix attempt completed with issues.\nModel used: None\nTotal attempts: 0\nTotal cost: $0.00\nCode saved to: /tmp/pdd_connect_45975d61_upsv7whf/src/database.py (not modified)\nProgram saved to: \n/tmp/pdd_connect_45975d61_upsv7whf/examples/database_example.py (not modified)\n                      PDD Sync Complete                       \n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Language \u2503 Status \u2503 Cost (USD) \u2503 Details                   \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 python   \u2502 Failed \u2502    $0.0000 \u2502 Operation 'crash' failed. \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Total time: 23.22s | Total cost: $0.0000 | Overall status: Failed \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\n--- Command Execution Summary ---\n  Step 1 (sync): Cost: $0.000000, Model: \nTotal Estimated Cost: $0.000000\n-------------------------------------\n"
+}
